@@ -17,7 +17,7 @@ services:
 
   client:
     profiles: ["test"]
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     entrypoint: ["sleep", "infinity"]
     environment:
       PGHOST: test-app
