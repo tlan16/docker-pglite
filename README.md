@@ -52,6 +52,12 @@ Then rebuild the image and run the container.
 
 ## Persistence
 
+**Upgrade warning:** PGlite 0.6 uses PostgreSQL 19; data directories created
+with PGlite 0.5 use PostgreSQL 18 and cannot be opened directly. Before
+upgrading, back up the existing database with the old image, then restore the
+SQL backup into a new data directory. Keep the original data directory until
+the restore has been verified.
+
 By default the project creates a local `data` directory (passed as `"data"` to `PGlite.create(...)`), which inside the container resolves to `/app/data`. To persist the database between container runs, bind-mount a host directory:
 
 ```bash
@@ -113,12 +119,15 @@ bun build --compile --minify --sourcemap --bytecode index.ts --outfile dist/app
 
 ## Tests
 
+Requires Docker and Docker Compose. The script builds the image, runs SQL and
+persistence tests in isolated containers, then removes their resources.
+
 ```shell
-tests/run.sh
+scripts/test.sh
 ```
 
 <details>
-<summary>Example output</summary>
+<summary>Example output from the previous test runner</summary>
 
 ```text
 ➜  docker-pglite git:(main) tests/run.sh 

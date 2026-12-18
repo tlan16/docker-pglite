@@ -15,9 +15,10 @@ const main = async () => {
 
   // Create a PGlite instance
   const db = await PGlite.create(
-    "data",
+    "/app/data",
     {
-      debug: appConfig.DEBUG satisfies Parameters<typeof PGlite.create>[1]['debug'],
+      dataDir: '/app/data',
+      debug: 5,
     }
   )
 
@@ -26,7 +27,9 @@ const main = async () => {
     db,
     port: 5432,
     host: '0.0.0.0',
+    inspect: appConfig.NODE_ENV === 'production',
     debug: appConfig.NODE_ENV === 'production',
+    connectionQueueTimeout: Number.MAX_SAFE_INTEGER,
   })
 
   await server.start()

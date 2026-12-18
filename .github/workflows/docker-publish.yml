@@ -48,7 +48,7 @@ jobs:
           cache-to: type=gha,mode=max
           push: false
       - name: Tests
-        run: tests/run.sh
+        run: scripts/test.sh
       - name: Push images to Docker Hub
         if: github.ref == 'refs/heads/main'
         uses: docker/build-push-action@v7

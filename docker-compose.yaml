@@ -2,9 +2,33 @@
 services:
   app:
     image: tlan16/pglite
-    build:
+    build: &app-build
       context: .
     volumes:
       - ./pgdata:/app/data:z
     ports:
       - "5432:5432"
+
+  test-app:
+    profiles: ["test"]
+    build: *app-build
+    volumes:
+      - test-data:/app/data
+
+  client:
+    profiles: ["test"]
+    image: postgres:17-alpine
+    entrypoint: ["sleep", "infinity"]
+    environment:
+      PGHOST: test-app
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: dot_not_matter
+      PGDATABASE: template1
+      PGSSLMODE: disable
+      PGGSSENCMODE: disable
+    volumes:
+      - ./tests:/tests:ro
+
+volumes:
+  test-data:
